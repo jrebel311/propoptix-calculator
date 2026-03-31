@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator | PropOptix</title>
+<meta name="description" content="See exactly how many closings it takes for PropOptix to pay for itself and what your compounding upside looks like.">
+<meta property="og:title" content="ROI Calculator | PropOptix">
+<meta property="og:description" content="Calculate your return on investment with PropOptix. See direct returns and compounding value from realtor relationships.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#FAFBFD;color:#1E293B;min-height:100vh}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0;width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #0D9373;box-shadow:0 2px 8px rgba(13,147,115,0.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #0D9373;box-shadow:0 2px 8px rgba(13,147,115,0.3);cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px}
+.header{text-align:center;margin-bottom:32px}
+.header img{height:42px;margin-bottom:14px}
+.header h1{font-size:30px;font-weight:700;font-family:'Jost',sans-serif;letter-spacing:-0.02em;margin-bottom:6px}
+.header p{font-size:14px;color:#64748B;max-width:560px;margin:0 auto;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:#fff;border-radius:18px;padding:24px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.right{display:flex;flex-direction:column;gap:12px}
+.slabel{font-size:11px;font-weight:700;font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:20px;color:#64748B}
+.sg{margin-bottom:22px}
+.sg-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sg-l{font-size:11px;font-weight:600;color:#64748B;letter-spacing:0.04em;text-transform:uppercase}
+.sg-v{font-size:19px;font-weight:700;color:#1E293B;font-family:'Jost',sans-serif}
+.sg-track{position:relative;height:34px;display:flex;align-items:center}
+.sg-bg{position:absolute;left:0;right:0;height:5px;border-radius:3px;background:#CBD5E1}
+.sg-fill{position:absolute;left:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#0D9373,#2EC4A0);transition:width 0.15s}
+.sg-input{position:absolute;left:0;right:0;height:34px;z-index:2}
+.sg-mm{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:#94A3B8}
+.divider{height:1px;background:#E2E8F0;margin:4px 0 18px}
+.ci{background:#F5F0FF;border-radius:10px;padding:12px 14px;border:1px solid #E4D9F7;font-size:12px;color:#5B21B6;line-height:1.5}
+.tb{background:#F5F7FA;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border:1px solid #E2E8F0;margin-top:16px}
+.tb-l{font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.tb-v{font-size:20px;font-weight:700;font-family:'Jost',sans-serif;color:#D97706}
+.tb-s{font-size:10px;color:#94A3B8;margin-top:5px;text-align:right}
+.hero{background:#fff;border-radius:18px;padding:24px;border:1px solid #E2E8F0;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.hero-bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0D9373,#2EC4A0)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.hbtns{display:flex;gap:3px}
+.hbtn{padding:5px 11px;border-radius:7px;cursor:pointer;transition:all 0.2s;font-size:12px;font-weight:600;font-family:'Jost',sans-serif;background:transparent;border:1.5px solid #E2E8F0;color:#64748B}
+.hbtn.on{background:rgba(13,147,115,0.1);border-color:#0D9373;color:#0D9373}
+.roi-nums{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.mg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mc{border-radius:14px;padding:18px 16px;position:relative;overflow:hidden}
+.mc.hl{background:#F0FAF7;border:1px solid rgba(46,196,160,0.35)}
+.mc.nm{background:#F5F7FA;border:1px solid #E2E8F0}
+.mc-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#0D9373,#2EC4A0)}
+.mc-l{font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:7px}
+.mc-v{font-size:24px;font-weight:700;font-family:'Jost',sans-serif;line-height:1.1}
+.mc-s{font-size:10px;color:#94A3B8;margin-top:5px}
+.bew{background:#fff;border-radius:18px;padding:16px 20px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.bebars{display:flex;gap:3px;height:28px;align-items:flex-end}
+.beseg{flex:1;border-radius:4px;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.beseg span{font-size:8px;font-weight:700}
+.beleg{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;font-weight:600}
+.betxt{margin-top:10px;font-size:12px;color:#64748B;line-height:1.6}
+.cex{background:#F5F0FF;border-radius:14px;padding:16px 20px;border:1px solid #E4D9F7}
+.cex-l{font-size:10px;font-weight:700;font-family:'Jost',sans-serif;color:#7C3AED;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.cex-t{font-size:12px;color:#5B21B6;line-height:1.6}
+.footer{text-align:center;margin-top:24px;font-size:11px;color:#94A3B8}
+.footer a{color:#0D9373;text-decoration:none;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.mg{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.mg{grid-template-columns:1fr}.roi-nums{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <img src="data:image/png;base64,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" alt="PropOptix">
+    <h1>ROI Calculator</h1>
+    <p>See your direct returns and the compounding value as realtor relationships turn into repeat business.</p>
+  </div>
+  <div class="grid">
+    <!-- LEFT PANEL -->
+    <div class="panel">
+      <div class="slabel">Your Numbers</div>
+      <div id="s-rev"></div>
+      <div id="s-fee"></div>
+      <div id="s-seats"></div>
+      <div id="s-leads"></div>
+      <div id="s-rate"></div>
+      <div class="divider"></div>
+      <div class="slabel" style="color:#7C3AED">Relationship Compounding</div>
+      <div id="s-dpy"></div>
+      <div id="s-ret"></div>
+      <div class="ci" id="ci-text"></div>
+      <div class="tb"><span class="tb-l">Monthly Investment</span><span class="tb-v" id="total-val"></span></div>
+      <div class="tb-s" id="total-sub"></div>
+    </div>
+    <!-- RIGHT PANEL -->
+    <div class="right">
+      <div class="hero">
+        <div class="hero-bar"></div>
+        <div class="hero-top">
+          <div class="slabel" style="color:#64748B;margin:0">Return on Investment</div>
+          <div class="hbtns" id="horizon-btns"></div>
+        </div>
+        <div class="roi-nums">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">With Compounding</div>
+            <div id="roi-big" style="font-size:48px;font-weight:700;font-family:'Jost',sans-serif;line-height:1"></div>
+          </div>
+          <div style="padding-bottom:6px">
+            <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Direct Only</div>
+            <div id="roi-small" style="font-size:28px;font-weight:700;font-family:'Jost',sans-serif;line-height:1"></div>
+          </div>
+        </div>
+        <div id="roi-sub" style="font-size:12px;color:#94A3B8;margin-top:10px;line-height:1.5"></div>
+      </div>
+      <div class="mg" id="metrics1"></div>
+      <div class="mg" id="metrics2"></div>
+      <div class="bew">
+        <div style="font-size:10px;font-weight:700;font-family:'Jost',sans-serif;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Monthly Closings &#8212; Each Bar = 1 Closing</div>
+        <div class="bebars" id="be-bars"></div>
+        <div class="beleg"><span style="color:#D97706">&#8592; Cost Recovery</span><span style="color:#0D9373">Pure Profit &#8594;</span></div>
+        <div class="betxt" id="be-text"></div>
+      </div>
+      <div class="cex" id="cex-wrap" style="display:none">
+        <div class="cex-l">How Compounding Works</div>
+        <div class="cex-t" id="cex-text"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="https://www.propoptix.com" target="_blank">propoptix.com</a> &middot; Projections are estimates. Compounding model based on NAR avg deal volume and your retention inputs.
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(v);
+const fmtN = v => new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(v);
+
+let state = {rev:2500,fee:1500,seats:2,leads:50,rate:3,dpy:10,ret:65,horizon:1};
+
+function makeSlider(containerId,label,min,max,step,key,format,suffix){
+  format=format||"currency";suffix=suffix||"";
+  const c=document.getElementById(containerId);
+  c.className="sg";
+  c.innerHTML=`
+    <div class="sg-top"><span class="sg-l">${label}</span><span class="sg-v" id="${key}-disp"></span></div>
+    <div class="sg-track"><div class="sg-bg"></div><div class="sg-fill" id="${key}-fill"></div>
+    <input type="range" class="sg-input" id="${key}-input" min="${min}" max="${max}" step="${step}" value="${state[key]}"></div>
+    <div class="sg-mm"><span>${format==="currency"?fmt(min):min}${suffix}</span><span>${format==="currency"?fmt(max):max}${suffix}</span></div>`;
+  const inp = $(`${key}-input`);
+  const updateDisp = () => {
+    const v = state[key];
+    $(`${key}-disp`).textContent = (format==="currency"?fmt(v):v)+suffix;
+    $(`${key}-fill`).style.width = ((v-min)/(max-min)*100)+"%";
+  };
+  inp.addEventListener("input", e => { state[key]=Number(e.target.value); updateDisp(); render(); });
+  updateDisp();
+}
+
+function makeHorizonBtns(){
+  const c=$("horizon-btns");
+  [{l:"Monthly",v:1},{l:"3 mo",v:3},{l:"6 mo",v:6},{l:"12 mo",v:12}].forEach(o=>{
+    const b=document.createElement("button");
+    b.className="hbtn"+(state.horizon===o.v?" on":"");
+    b.textContent=o.l;
+    b.onclick=()=>{state.horizon=o.v;render();};
+    c.appendChild(b);
+  });
+}
+
+function compound(horizon,closings,rev,dpy,ret){
+  const mdr=dpy/12;let tc=0;const cohorts=[];
+  for(let m=1;m<=horizon;m++){
+    cohorts.push({month:m,count:closings});let mc=closings;
+    for(let c=0;c<cohorts.length-1;c++){
+      const co=cohorts[c],mr=m-co.month;
+      const mRet=Math.pow(ret/100,1/12);
+      mc+=co.count*Math.pow(mRet,mr)*mdr;}
+    tc+=mc;}
+  return{totalClosings:tc,totalRevenue:tc*rev,directOnly:closings*horizon,repeatClosings:tc-closings*horizon};
+}
+
+function metric(hl,label,value,sub,color){
+  const vc=color||(hl?"#0D9373":"#1E293B");
+  return`<div class="mc ${hl?"hl":"nm"}">${hl?'<div class="mc-bar"></div>':''}<div class="mc-l">${label}</div><div class="mc-v" style="color:${vc}">${value}</div>${sub?`<div class="mc-s">${sub}</div>`:''}</div>`;
+}
+
+function render(){
+  const{rev,fee,seats,leads,rate,dpy,ret,horizon}=state;
+  const hs=seats*150,total=fee+hs,closings=(leads*rate)/100,be=total/rev;
+  const comp=compound(horizon,closings,rev,dpy,ret);
+  const periodCost=total*horizon;
+  const directRev=closings*rev*horizon;
+  const repeatRev=comp.totalRevenue-directRev;
+  const compProfit=comp.totalRevenue-periodCost;
+  const compROI=periodCost>0?((comp.totalRevenue-periodCost)/periodCost)*100:0;
+  const directROI=periodCost>0?((directRev-periodCost)/periodCost)*100:0;
+  const hl=horizon===1?"Monthly":horizon===3?"3-Month":horizon===6?"6-Month":"12-Month";
+
+  // Totals
+  $("total-val").textContent=fmt(total);
+  $("total-sub").textContent=fmt(fee)+" PropOptix + "+fmt(hs)+" HubSpot ("+seats+" \u00d7 $150)";
+  $("ci-text").innerHTML="Each new realtor relationship averages <strong>"+dpy+" deals/year</strong>. With "+ret+"% retention, repeat business compounds every month.";
+
+  // Horizon buttons
+  $("horizon-btns").innerHTML="";
+  [{l:"Monthly",v:1},{l:"3 mo",v:3},{l:"6 mo",v:6},{l:"12 mo",v:12}].forEach(o=>{
+    const b=document.createElement("button");
+    b.className="hbtn"+(horizon===o.v?" on":"");
+    b.textContent=o.l;
+    b.onclick=()=>{state.horizon=o.v;render();};
+    $("horizon-btns").appendChild(b);
+  });
+
+  // ROI numbers
+  const roiColor=compROI>=0?"#0D9373":"#DC2626";
+  const droiColor=directROI>=0?"#64748B":"#DC2626";
+  $("roi-big").style.color=roiColor;
+  $("roi-big").textContent=(compROI>=0?"+":"")+fmtN(compROI)+"%";
+  $("roi-small").style.color=droiColor;
+  $("roi-small").textContent=(directROI>=0?"+":"")+fmtN(directROI)+"%";
+  $("roi-sub").textContent=hl+" projection \u00b7 "+fmtN(closings)+" new closings/month \u00b7 "+fmtN(comp.totalClosings)+" total closings with repeat business";
+
+  // Metrics
+  $("metrics1").innerHTML=
+    metric(compProfit>0,hl+" Net Profit",(compProfit>=0?"+":"")+fmt(compProfit),"incl. repeat business")+
+    metric(false,"Direct Revenue",fmt(directRev),fmtN(closings*horizon)+" direct closings")+
+    metric(repeatRev>0,"Repeat Revenue",fmt(repeatRev),fmtN(comp.repeatClosings)+" repeat closings","#7C3AED");
+
+  $("metrics2").innerHTML=
+    metric(false,hl+" Total Revenue",fmt(comp.totalRevenue),"direct + repeat combined")+
+    metric(false,"Break Even",fmtN(be)+"/mo","of "+fmtN(closings)+" projected/mo")+
+    metric(false,"Revenue Per Closing",fmt(rev),"Avg title + fees");
+
+  // Breakeven bars
+  const mx=Math.max(10,Math.ceil(closings)+2);
+  let bh="";
+  for(let n=1;n<=mx;n++){
+    const past=n>Math.ceil(be),needed=n<=Math.ceil(be),isBe=Math.ceil(be)===n;
+    const h=past?28:needed?20:16;
+    const bg=past?"#2EC4A0":needed?"#D97706":"#CBD5E1";
+    const bc=isBe?"border:2px solid #1E293B;":"";
+    const fc=past||needed?"#fff":"#94A3B8";
+    bh+=`<div class="beseg" style="height:${h}px;background:${bg};${bc}"><span style="color:${fc}">${n}</span></div>`;
+  }
+  $("be-bars").innerHTML=bh;
+
+  let btxt="You need <strong style=\"color:#D97706\">"+fmtN(be)+" closings</strong> to cover your monthly investment. Your pipeline projects <strong style=\"color:#0D9373\">"+fmtN(closings)+" closings/month</strong>.";
+  if(closings>be) btxt+=" That\u2019s "+fmtN(closings-be)+" closings of pure profit every month.";
+  if(horizon>1&&repeatRev>0) btxt+=" Plus, retained realtor relationships add an estimated "+fmt(repeatRev)+" in repeat revenue over "+horizon+" months.";
+  $("be-text").innerHTML=btxt;
+
+  // Compounding explainer
+  if(horizon>1){
+    $("cex-wrap").style.display="block";
+    $("cex-text").textContent="Month 1: You close "+fmtN(closings)+" new realtor relationships. Month 2: Those same realtors start sending repeat deals ("+fmtN(dpy/12)+" deals/mo avg), PLUS you acquire "+fmtN(closings)+" more new realtors. By month "+horizon+", you have up to "+fmtN(closings*horizon)+" realtor relationships generating business \u2014 retained at "+ret+"% \u2014 producing "+fmtN(comp.totalClosings)+" total closings worth "+fmt(comp.totalRevenue)+".";
+  } else {
+    $("cex-wrap").style.display="none";
+  }
+}
+
+// Init sliders
+makeSlider("s-rev","Avg Revenue Per Closing",1000,5000,100,"rev","currency");
+makeSlider("s-fee","PropOptix Monthly Fee",250,5000,50,"fee","currency");
+makeSlider("s-seats","HubSpot Seats",1,10,1,"seats","number");
+makeSlider("s-leads","Leads Generated / Month",10,200,5,"leads","number");
+makeSlider("s-rate","Lead-to-Close Rate",1,15,0.5,"rate","number","%");
+makeSlider("s-dpy","Avg Deals Per Realtor / Year",3,30,1,"dpy","number");
+makeSlider("s-ret","Realtor Retention Rate",20,95,5,"ret","number","%");
+
+render();
+</script>
+</body>
+</html>
